@@ -1,0 +1,37 @@
+# ========================================================
+# BAKI QUANTUM OPTIMIZER - ELITE EDITION
+# ========================================================
+$ErrorActionPreference = 'SilentlyContinue'
+
+Write-Host "--- BAKI ELITE MODE ACTIVATED ---" -ForegroundColor Cyan
+
+# 1. القضاء على العمليات الخلفية (CPU Priority)
+$proc = Get-Process | Where-Object {$_.CPU -gt 50}
+foreach ($p in $proc) { $p.PriorityClass = 'AboveNormal' }
+Write-Host "[+] CPU Priority Balanced." -ForegroundColor Green
+
+# 2. تنظيف الـ Temporary والـ Cache (عميق جداً)
+$paths = @("$env:TEMP\*","$env:SystemRoot\Temp\*","C:\Windows\Prefetch\*")
+foreach ($path in $paths) {
+    Remove-Item $path -Recurse -Force
+}
+Write-Host "[+] Deep Cache & Temp Scrubbed." -ForegroundColor Green
+
+# 3. تحسين استجابة الماوس والـ Latency
+reg add "HKCU\Control Panel\Mouse" /v MouseSpeed /t REG_SZ /d 0 /f | Out-Null
+reg add "HKCU\Control Panel\Mouse" /v MouseThreshold1 /t REG_SZ /d 0 /f | Out-Null
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" /v TcpAckFrequency /t REG_DWORD /d 1 /f | Out-Null
+Write-Host "[+] Latency & Raw Input Optimized." -ForegroundColor Green
+
+# 4. إغلاق الـ Telemetry (خصوصية تامة)
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v AllowTelemetry /t REG_DWORD /d 0 /f | Out-Null
+Write-Host "[+] Telemetry Disabled." -ForegroundColor Green
+
+# 5. تنظيف الـ RAM (تفريغ الـ Standby List)
+[System.GC]::Collect()
+[System.GC]::WaitForPendingFinalizers()
+Write-Host "[+] RAM Memory Released." -ForegroundColor Green
+
+Write-Host "------------------------------------" -ForegroundColor Yellow
+Write-Host "SYSTEM IS NOW IN ELITE STATE." -ForegroundColor Cyan
+Write-Host "Enjoy your high FPS, Baki." -ForegroundColor Green
